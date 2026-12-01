@@ -7,7 +7,6 @@
 # e-mail template, just give it the point-version number to use e.g. 5.27.4.x
 
 require 'optparse'
-require 'tty/prompt'
 require_relative 'lib/plasma_version'
 
 plasma_versions = PlasmaVersion.new
@@ -63,13 +62,6 @@ end
 
 gitCommit = File.read("#{dir}/release_data").split(';')[2]
 branch = File.read("#{dir}/release_data").split(';')[1]
-
-system("#{plasma_versions.browser} https://invent.kde.org/plasma/kwin/-/commits/#{branch}")
-
-if TTY::Prompt.new.no?("Tar made with https://invent.kde.org/plasma/#{repo}/-/commit/#{gitCommit}" \
-  ' Publish this tar?')
-  abort
-end
 
 puts("== uploading")
 system("rsync -CvzaP --stats #{dir}/*xz #{dir}/*xz.sig #{server}#{plasma_versions.ftpstable}/plasma/#{plasma_versions.version}/")
